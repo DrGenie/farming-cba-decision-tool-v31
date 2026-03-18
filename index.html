@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SOIL CRC Benefit-Cost Analysis Tool</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="true"></div>
+  <header class="site-header">
+    <div class="shell topbar">
+      <div class="brand-area">
+        <div class="logo-strip">
+          <img src="logo1.png" alt="SOIL CRC" class="logo soil-logo" />
+          <img src="logo2.png" alt="University of Newcastle" class="logo uon-logo" />
+        </div>
+        <div class="brand-copy">
+          <div class="eyebrow">CRC High Performance Soils</div>
+          <h1>SOIL CRC Benefit-Cost Analysis Tool</h1>
+        </div>
+      </div>
+      <div class="top-actions">
+        <a class="btn btn-ghost" href="soil_crc_bca_template.xlsx" download title="Download the standard Excel template">Download template</a>
+        <button class="btn" id="openUploadBtn" type="button" title="Upload a completed Excel workbook">Upload workbook</button>
+        <input id="fileInput" type="file" accept=".xlsx" hidden />
+        <button class="btn btn-dark" id="openReportBtn" type="button" disabled title="Open the printable report in a new window">Open report</button>
+      </div>
+    </div>
+    <nav class="shell tabs" aria-label="Primary tabs">
+      <button class="tab active" data-tab="intro">Introduction</button>
+      <button class="tab" data-tab="data">Data</button>
+      <button class="tab" data-tab="assumptions">Assumptions</button>
+      <button class="tab" data-tab="results">Results</button>
+      <button class="tab" data-tab="sensitivity">Sensitivity</button>
+      <button class="tab" data-tab="help">Help</button>
+    </nav>
+  </header>
+
+  <main class="shell main-area">
+    <section id="tab-intro" class="panel active">
+      <div class="hero card">
+        <div class="hero-left">
+          <div class="hero-badge">Version 2026.01</div>
+          <h2>Benefit-Cost Analysis Tool for Agricultural Production</h2>
+          <p class="lead">This tool supports practical benefit-cost analysis for agricultural trials using direct benefits and direct costs. It is designed to be clear, reliable and easy to use for farmers, advisers, researchers and project partners.</p>
+          <div class="hero-actions">
+            <a class="btn" href="soil_crc_bca_template.xlsx" download>Download standard template</a>
+            <button class="btn btn-ghost jump" data-target="data" type="button">Go to data steps</button>
+            <button class="btn btn-ghost jump" data-target="results" type="button">Go to results</button>
+          </div>
+        </div>
+        <div class="hero-right">
+          <div class="cover-panel">
+            <h3>Publisher and developer</h3>
+            <p>Frank Wogbe Agbola, The University of Newcastle, Australia</p>
+            <h3>Co-developer</h3>
+            <p>Dr Mesfin Genie, The University of Newcastle, Australia</p>
+            <h3>Contact</h3>
+            <p>Email any feedback, comments and suggestions, quoting version 2026.01, to Frank.Agbola@newcastle.edu.au</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid two">
+        <article class="card prose">
+          <h3>About this tool</h3>
+          <p>The Soil CRC BCA Tool was developed as part of the CRC High Performance Soils Project 1.2.008, Packaging Soil CRC tools to enhance the extension and adoption of improved soil management practices.</p>
+          <p>Use the tool together with the user guide and the standard spreadsheet template. The current release focuses on direct benefits and direct costs only. Present value of benefits, present value of costs, net present value, benefit-cost ratio and gross profit margin are reported.</p>
+          <p>The tool also supports flexible discounting, treatment ranking, side-by-side comparison and editable sensitivity testing.</p>
+        </article>
+        <article class="card prose">
+          <h3>How the workflow works</h3>
+          <p>Download the standard Excel template, enter one row for each replicate in the Trial_Data sheet, save the workbook, upload it to the tool, choose your assumptions, run the analysis, and then review the results, rankings and printable report.</p>
+          <p>Bottom-right pop-up messages appear when a file is uploaded, analysis is completed, a report is opened, or when there is a validation issue that needs attention.</p>
+        </article>
+      </div>
+
+      <div class="grid two">
+        <article class="card prose">
+          <h3>Acknowledgements</h3>
+          <p>Thanks to the project team members, Simon Kruger as Project Lead, and representatives of Western Midlands Group, Riverine Plains Incorporated, Corrigin Farm Improvement Group, Agricultural Innovation Research and Research Eyre, University of Tasmania, and Murdoch University.</p>
+          <p>CRC for High Performance Soils acknowledges the Australian Government for funding obtained through the CRC Program and all partners and members of the Soil CRC. We also acknowledge the support and valuable contributions gained from industry partners of the Soil CRC in developing the Soil BCA Analytical Tool.</p>
+        </article>
+        <article class="card prose">
+          <h3>Disclaimer and copyright</h3>
+          <p>The CRC for High Performance Soils has endeavoured to ensure that the tool provides the benefits and costs of using soil amendments and management practices in crop production. It makes no warranty regarding the accuracy of the information provided and will not be liable if the information is inaccurate, incomplete or out of date, nor will it be liable for any direct or indirect damages arising from its use. The outputs of the BCA Tool and related summary report should not be used as a substitute for seeking independent professional advice.</p>
+          <p>This BCA Tool is copyright to the Cooperative Research Centre for High Performance Soils. Apart from any use permitted under the Australian Copyright Act 1968, no part of it may be reproduced by any process without written permission from the publisher.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="tab-data" class="panel">
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h2>Data upload and preparation</h2>
+            <p class="subtle">The steps below are written in plain language for practical use.</p>
+          </div>
+          <div class="section-actions">
+            <a class="btn btn-ghost" href="soil_crc_bca_template.xlsx" download title="Download the standard Excel template">Download template</a>
+            <button class="btn btn-ghost" id="loadExampleBtn" type="button" title="Load the included example workbook and pre-fill the tool">Load example data</button>
+            <button class="btn btn-ghost" id="downloadCsvBtn" type="button" disabled title="Download the cleaned data used by the tool as a CSV file">Download cleaned CSV</button>
+          </div>
+        </div>
+
+        <div class="grid four step-grid">
+          <div class="step card soft"><span class="step-no">1</span><h3>Download the template</h3><p>Use the standard Excel template provided in this tool.</p></div>
+          <div class="step card soft"><span class="step-no">2</span><h3>Fill one row per replicate</h3><p>Enter one row for each trial replicate in the Trial_Data sheet.</p></div>
+          <div class="step card soft"><span class="step-no">3</span><h3>Save the workbook</h3><p>Save the completed file before uploading it back into the tool.</p></div>
+          <div class="step card soft"><span class="step-no">4</span><h3>Upload and review</h3><p>Upload the workbook, review the validation notes, then run the analysis in the Results tab.</p></div>
+        </div>
+
+        <div class="upload-box">
+          <button class="upload-tile" id="uploadTile" type="button" title="Click to upload your completed Excel workbook">
+            <strong>Upload completed workbook</strong>
+            <span>Click to choose the Excel workbook you have completed.</span>
+          </button>
+          <div id="uploadStatus" class="status neutral">No workbook uploaded yet.</div>
+        </div>
+      </div>
+
+      <div class="grid two">
+        <article class="card">
+          <h3>Workbook summary</h3>
+          <div class="metrics-grid mini">
+            <div class="metric"><span>Workbook</span><strong id="workbookName">-</strong></div>
+            <div class="metric"><span>Sheet used</span><strong id="sheetName">-</strong></div>
+            <div class="metric"><span>Rows</span><strong id="rowsCount">-</strong></div>
+            <div class="metric"><span>Treatments</span><strong id="treatmentsCount">-</strong></div>
+            <div class="metric"><span>Control rows</span><strong id="controlsCount">-</strong></div>
+            <div class="metric"><span>Rows with yield</span><strong id="yieldCount">-</strong></div>
+          </div>
+          <div id="validationBox" class="message info">Upload a workbook to see validation messages.</div>
+        </article>
+        <article class="card prose">
+          <h3>What the tool checks</h3>
+          <p><span class="tip" data-tip="The workbook must contain a sheet called Trial_Data or a first sheet with the same layout.">Template structure</span> The workbook should contain the standard Trial_Data layout.</p>
+          <p><span class="tip" data-tip="Treatment names should be consistent across replicate rows for the same treatment.">Treatment consistency</span> Treatment names, IDs and control flags should be filled in clearly.</p>
+          <p><span class="tip" data-tip="If Total Direct Costs is blank, the tool can add the visible direct cost fields instead.">Costs</span> Yield and direct cost values should be numeric where they are provided.</p>
+          <p><span class="tip" data-tip="A control is needed so the tool can compare treatments against a reference practice.">Control rows</span> At least one control row should be marked TRUE.</p>
+        </article>
+      </div>
+
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h3>Data preview</h3>
+            <p class="subtle">The first cleaned rows from the uploaded workbook are shown below.</p>
+          </div>
+        </div>
+        <div class="table-wrap"><table id="previewTable"><thead></thead><tbody></tbody></table></div>
+      </div>
+    </section>
+
+    <section id="tab-assumptions" class="panel">
+      <div class="grid two">
+        <div class="card">
+          <h2>Analysis assumptions</h2>
+          <div class="form-grid">
+            <label><span>Grain price ($ per tonne)</span><input id="grainPrice" type="number" value="500" step="0.01" /></label>
+            <label><span>Analysis period (years)</span><input id="analysisYears" type="number" value="10" min="1" step="1" /></label>
+            <label><span>Discounting mode</span><select id="discountMode"><option value="constant">Constant rate</option><option value="increasing">Increasing rate</option><option value="declining">Declining rate</option></select></label>
+            <label><span>Initial annual discount rate (%)</span><input id="discountInitial" type="number" value="5" step="0.1" /></label>
+            <label><span>Later annual discount rate (%)</span><input id="discountLater" type="number" value="3" step="0.1" /></label>
+            <label><span>Switch year</span><input id="discountSwitchYear" type="number" value="5" min="1" step="1" /></label>
+          </div>
+        </div>
+        <div class="card prose">
+          <h3>How discounting is applied</h3>
+          <p><span class="tip" data-tip="A constant rate uses the same annual discount rate for every year in the analysis period.">Constant rate</span> The same discount rate is used for every year.</p>
+          <p><span class="tip" data-tip="An increasing schedule applies the initial rate up to the switch year and the later rate after that point.">Increasing rate</span> The initial rate applies first, then the later rate applies after the switch year.</p>
+          <p><span class="tip" data-tip="A declining schedule also uses the switch year, but the later rate is lower than the initial rate.">Declining rate</span> This works in the same way, but with a lower later rate after the switch year.</p>
+          <div class="logic-box" id="discountLabelBox">The active discount schedule will be shown here after analysis is run.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-results" class="panel">
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h2>Results</h2>
+            <p class="subtle">Choose the comparison mode, then run the analysis.</p>
+          </div>
+          <div class="section-actions">
+            <button class="btn" id="runBtn" type="button" title="Calculate rankings, comparisons and headline metrics">Run Benefit-Cost Analysis</button>
+          </div>
+        </div>
+        <div class="mode-row">
+          <label><input type="radio" name="compareMode" value="control" checked /> Compare selected treatment against control</label>
+          <label><input type="radio" name="compareMode" value="side" /> Compare two treatments side by side</label>
+        </div>
+        <div id="compareControlPanel" class="selector-grid">
+          <label><span>Reference control</span><select id="controlSelect"></select></label>
+          <label><span>Treatment to compare</span><select id="treatmentSelect"></select></label>
+        </div>
+        <div id="compareSidePanel" class="selector-grid hidden">
+          <label><span>First treatment</span><select id="sideTreatmentA"></select></label>
+          <label><span>Second treatment</span><select id="sideTreatmentB"></select></label>
+        </div>
+        <div id="sameTreatmentWarning" class="message warning hidden">Choose two different treatments for side-by-side comparison.</div>
+      </div>
+
+      <div id="headlineSummary" class="headline card">Upload a workbook, review the data, and run the analysis to populate the results.</div>
+
+      <div class="metrics-grid six">
+        <div class="metric kpi"><span>Present value of benefits</span><strong id="pvBenefits">-</strong></div>
+        <div class="metric kpi"><span>Present value of costs</span><strong id="pvCosts">-</strong></div>
+        <div class="metric kpi"><span>Net present value</span><strong id="npvValue">-</strong></div>
+        <div class="metric kpi"><span>Benefit-cost ratio</span><strong id="bcrValue">-</strong></div>
+        <div class="metric kpi"><span>Gross profit margin</span><strong id="gpmValue">-</strong></div>
+        <div class="metric kpi"><span>Difference versus control</span><strong id="deltaValue">-</strong></div>
+      </div>
+
+      <div class="grid two">
+        <div class="card"><h3>Comparison details</h3><div class="table-wrap compact"><div id="comparisonDetails"></div></div></div>
+        <div class="card">
+          <h3>Copilot and ChatGPT</h3>
+          <p class="subtle">These buttons open a new window using a fully prepared prompt based on the current results. The prompt asks for clear human writing, tables, interpretation, a report and a policy brief, without artificial sounding wording.</p>
+          <div class="section-actions">
+            <button class="btn" id="openChatGPTBtn" type="button" title="Open the prepared prompt in ChatGPT in a new window">Open in ChatGPT</button>
+            <button class="btn btn-ghost" id="openCopilotBtn" type="button">Open in Co-Pilot</button>
+            <button class="btn btn-ghost" id="copyPromptBtn" type="button" title="Copy the prepared writing prompt to the clipboard">Copy prompt</button>
+          </div>
+          <textarea id="aiPromptPreview" class="prompt-box" spellcheck="false"></textarea>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Treatment ranking</h3>
+        <div class="table-wrap compact"><table id="rankingTable"><thead><tr><th>Rank</th><th>Treatment</th><th>Average yield (t/ha)</th><th>Average direct costs ($/ha)</th><th>PV benefits ($/ha)</th><th>PV costs ($/ha)</th><th>NPV ($/ha)</th><th>BCR</th><th>Gross profit margin (%)</th><th>Difference versus control ($/ha)</th></tr></thead><tbody></tbody></table></div>
+      </div>
+    </section>
+
+    <section id="tab-sensitivity" class="panel">
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h2>Sensitivity analysis</h2>
+            <p class="subtle">Enter alternative values directly to test how the selected treatment responds.</p>
+          </div>
+          <div class="section-actions"><button class="btn" id="runSensitivityBtn" type="button">Update sensitivity</button></div>
+        </div>
+        <div class="table-wrap">
+          <table class="settings-table">
+            <thead><tr><th>Scenario</th><th>Discount rate (%)</th><th>Grain price ($/t)</th><th>Benefits change (%)</th><th>Costs change (%)</th></tr></thead>
+            <tbody>
+              <tr><td>Scenario 1</td><td><input id="s1Rate" type="number" value="3" step="0.1" /></td><td><input id="s1Price" type="number" value="500" step="0.01" /></td><td><input id="s1Benefit" type="number" value="0" step="0.1" /></td><td><input id="s1Cost" type="number" value="0" step="0.1" /></td></tr>
+              <tr><td>Scenario 2</td><td><input id="s2Rate" type="number" value="5" step="0.1" /></td><td><input id="s2Price" type="number" value="550" step="0.01" /></td><td><input id="s2Benefit" type="number" value="10" step="0.1" /></td><td><input id="s2Cost" type="number" value="10" step="0.1" /></td></tr>
+              <tr><td>Scenario 3</td><td><input id="s3Rate" type="number" value="7" step="0.1" /></td><td><input id="s3Price" type="number" value="450" step="0.01" /></td><td><input id="s3Benefit" type="number" value="-10" step="0.1" /></td><td><input id="s3Cost" type="number" value="15" step="0.1" /></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <div class="table-wrap compact"><table id="sensitivityTable"><thead><tr><th>Scenario</th><th>Discount rate (%)</th><th>Grain price ($/t)</th><th>Benefits change (%)</th><th>Costs change (%)</th><th>PV benefits ($/ha)</th><th>PV costs ($/ha)</th><th>NPV ($/ha)</th><th>BCR</th><th>Gross profit margin (%)</th></tr></thead><tbody></tbody></table></div>
+      </div>
+    </section>
+
+    <section id="tab-help" class="panel">
+      <div class="card prose">
+        <h2>Help and FAQ</h2>
+        <details open><summary>Why are my results missing?</summary><p>Results usually remain empty when no workbook has been uploaded, when no control rows are marked TRUE, or when yield and direct cost values are missing for the treatments being analysed.</p></details>
+        <details><summary>Why is the ranking table empty?</summary><p>The ranking table is filled after you upload a workbook and click Run Benefit-Cost Analysis in the Results tab.</p></details>
+        <details><summary>How should I structure the uploaded workbook?</summary><p>Use the standard template from this tool. Enter one row per replicate in the Trial_Data sheet. Keep treatment names consistent and save the file before uploading it back into the tool.</p></details>
+        <details><summary>What should I do if Total Direct Costs is blank?</summary><p>The tool will try to add the visible direct cost fields in the row. Where possible, it is still better to enter Total Direct Costs in the template.</p></details>
+        <details><summary>What do the outputs mean?</summary><p>Net present value shows benefits minus costs after discounting. Benefit-cost ratio shows benefits relative to costs. Gross profit margin shows the share of discounted benefits remaining after discounted costs are deducted.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
